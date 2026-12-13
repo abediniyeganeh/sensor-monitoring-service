@@ -17,39 +17,30 @@ def read_sensors(connection: sqlite3.Connection = Depends(get_db)):
         return crud.list_sensors(connection)
     except sqlite3.Error:
         logger.exception("Database error while listing sensors")
-        raise HTTPException(status_code=500, detail="Sensors could not be retrieved.")
+        raise HTTPException(500, detail="دریافت فهرست حسگرها ممکن نیست.")
 
 
 @router.get("/{sensor_id}", response_model=SensorDetails)
-def read_sensor(
-    sensor_id: str,
-    connection: sqlite3.Connection = Depends(get_db),
-):
+def read_sensor(sensor_id: str, connection: sqlite3.Connection = Depends(get_db)):
     try:
         sensor = crud.get_sensor(connection, sensor_id)
     except sqlite3.Error:
         logger.exception("Database error while retrieving sensor")
-        raise HTTPException(status_code=500, detail="Sensor could not be retrieved.")
-
+        raise HTTPException(500, detail="دریافت اطلاعات حسگر ممکن نیست.")
     if sensor is None:
-        raise HTTPException(status_code=404, detail="Sensor not found.")
+        raise HTTPException(404, detail="حسگر پیدا نشد.")
     return sensor
 
 
 @router.get("/{sensor_id}/statistics", response_model=SensorStatistics)
 def read_sensor_statistics(
-    sensor_id: str,
-    connection: sqlite3.Connection = Depends(get_db),
+    sensor_id: str, connection: sqlite3.Connection = Depends(get_db)
 ):
     try:
         statistics = crud.get_sensor_statistics(connection, sensor_id)
     except sqlite3.Error:
         logger.exception("Database error while calculating sensor statistics")
-        raise HTTPException(status_code=500, detail="Statistics could not be calculated.")
-
+        raise HTTPException(500, detail="محاسبهٔ آمار حسگر ممکن نیست.")
     if statistics is None:
-        raise HTTPException(
-            status_code=404,
-            detail="No readings found for this sensor.",
-        )
+        raise HTTPException(404, detail="هیچ داده‌ای برای این حسگر ثبت نشده است.")
     return statistics

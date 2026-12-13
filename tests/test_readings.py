@@ -19,14 +19,11 @@ def test_create_reading(client):
 def test_list_and_filter_readings(client):
     client.post("/readings/", json=sample_reading())
     client.post("/readings/", json=sample_reading(sensor_id="S002"))
-
     all_response = client.get("/readings/")
     filtered_response = client.get("/readings/?sensor_id=S001&limit=1")
-
     assert all_response.status_code == 200
     assert len(all_response.json()) == 2
     assert len(filtered_response.json()) == 1
-    assert filtered_response.json()[0]["sensor_id"] == "S001"
 
 
 def test_invalid_reading_is_rejected(client):

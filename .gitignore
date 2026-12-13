@@ -1,16 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
 .venv/
-venv/
-
-# Runtime data
+__pycache__/
+.pytest_cache/
+*.py[cod]
 sensors.db
-logs/*.log
-
-# Editors / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+logs/
+.env
+venv/
+*.log

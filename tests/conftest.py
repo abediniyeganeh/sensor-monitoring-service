@@ -6,12 +6,16 @@ from app.main import app
 
 
 @pytest.fixture
-def client(tmp_path):
-    test_database = tmp_path / "test_sensors.db"
-    init_db(test_database)
+def database_path(tmp_path):
+    path = tmp_path / "test_sensors.db"
+    init_db(path)
+    return path
 
+
+@pytest.fixture
+def client(database_path):
     def override_get_db():
-        connection = get_connection(test_database)
+        connection = get_connection(database_path)
         try:
             yield connection
         finally:

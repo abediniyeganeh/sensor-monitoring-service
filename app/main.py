@@ -21,8 +21,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Sensor Monitoring Service",
-    description="An API for storing and monitoring sensor measurements.",
-    version="1.0.0",
+    description="API برای ذخیره‌سازی و پایش داده‌های حسگرها",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
@@ -30,6 +30,6 @@ app.include_router(readings.router)
 app.include_router(sensors.router)
 
 
-@app.get("/", tags=["Health"])
+@app.get("/", tags=["وضعیت سرویس"])
 def root():
-    return {"message": "Sensor Monitoring Service is running."}
+    return {"message": "سرویس پایش حسگرها فعال است."}

@@ -34,7 +34,6 @@ class ReadingCreate(BaseModel):
 
 class ReadingResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-
     id: int
     sensor_id: str
     timestamp: datetime
@@ -64,3 +63,17 @@ class SensorStatistics(BaseModel):
     warning_count: int
     error_count: int
     suspicious_count: int
+
+
+class CSVImportError(BaseModel):
+    row: int
+    reason: str
+
+
+class CSVImportResponse(BaseModel):
+    total_rows: int
+    successful: int
+    invalid: int
+    duplicates: int
+    suspicious: int
+    errors: list[CSVImportError]

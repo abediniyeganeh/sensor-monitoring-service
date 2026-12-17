@@ -235,11 +235,4 @@ python -m pytest tests/test_csv_import.py -v
 
 پایگاه دادهٔ SQLite با نام `sensors.db` در اولین اجرای برنامه ایجاد می‌شود. فایل‌های دیتابیس، لاگ، محیط مجازی و فایل‌های موقت تست در `.gitignore` قرار دارند و نباید به‌عنوان فایل منبع پروژه تحویل داده شوند.
 
-## ۱۲. نکات تحویل
 
-پروژه شامل کد قابلیت جدید، تست‌ها و مستندات به‌روزشده است. برای ثبت تغییرات در مخزن Git، پس از بررسی فایل‌ها از Commitهای معنادار استفاده کنید؛ برای مثال:
-
-```bash
-git add app tests README.md
-git commit -m "Add CSV batch import with partial and atomic modes"
-```
